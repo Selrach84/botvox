@@ -2,9 +2,10 @@ import { useState } from 'react'
 import { ChannelIcon, Icon } from '../ui/icons'
 import {
   Button, Card, Chip, Disambig, Field, Input, Modal, PageHead, Select, Textarea, Th,
-  num, pct, toast, useConfirm,
+  dateStr, localDateTimeValue, num, pct, toast, useConfirm,
 } from '../ui/primitives'
 import { commerce } from '../state/actions'
+import { blockedReason, can } from '../state/permissions'
 import { useApp } from '../state/store'
 import { href, navigate, useLocation } from '../shell/router'
 import { downloadCsv, toCsv } from './Orders'
@@ -18,6 +19,7 @@ export function MarketingBroadcastScreen() {
   const [composing, setComposing] = useState(loc.query.get('new') === '1')
   const confirm = useConfirm()
 
+  const maySend = can(s, 'broadcast')
   const segments = s.segments.filter((x) => x.owner === 'commerce')
   const sent = s.marketingBroadcasts.filter((b) => b.status === 'sent')
   const totalDelivered = sent.reduce((a, b) => a + b.delivered, 0)
@@ -29,7 +31,16 @@ export function MarketingBroadcastScreen() {
       <PageHead
         title="Marketing broadcast"
         sub="A message YOU write, sent to a CUSTOMER segment, on the channels you tick."
-        actions={<Button variant="primary" icon="plus" testId="mb-new" onClick={() => setComposing(true)}>New broadcast</Button>}
+        actions={
+          <Button
+            variant="primary" icon="plus" testId="mb-new"
+            disabled={!maySend}
+            title={maySend ? 'Compose a marketing broadcast' : blockedReason(s, 'broadcast')}
+            onClick={() => setComposing(true)}
+          >
+            New broadcast
+          </Button>
+        }
       />
 
       <Disambig ws="commerce" crossTo={{ label: 'Want the bot to push a FLOW instead? Open Bot broadcast', href: href('/automation/broadcast'), to: 'automation' }}>
@@ -37,6 +48,11 @@ export function MarketingBroadcastScreen() {
         <p>
           The Automation workspace has its own broadcast. That one sends a <strong>flow</strong> to <strong>bot subscribers</strong>
           {' '}and obeys Messenger's 24-hour window and message tags. Different audience, different payload, different rules.
+        </p>
+        <p data-testid="mb-schedule-note">
+          <strong>Scheduling records a time; it does not fire on its own.</strong> BOTVOX has no server or timer, so a
+          scheduled campaign is marked <em>due</em> once its moment passes and still needs Send pressing. Said here
+          rather than discovered on a Monday.
         </p>
       </Disambig>
 
@@ -77,7 +93,14 @@ export function MarketingBroadcastScreen() {
                     </td>
                     <td>{seg?.name ?? '—'}{seg ? <div className="muted" style={{ fontSize: 11 }}>{seg.description}</div> : null}</td>
                     <td><span className="row" style={{ gap: 3 }}>{b.channelKinds.map((k) => <ChannelIcon key={k} kind={k} size={14} />)}</span></td>
-                    <td><Chip tone={b.status === 'sent' ? 'ok' : b.status === 'sending' ? 'warn' : b.status === 'scheduled' ? 'info' : undefined}>{b.status}</Chip></td>
+                    <td>
+                      <Chip tone={b.status === 'sent' ? 'ok' : b.status === 'sending' ? 'warn' : b.status === 'scheduled' ? 'info' : undefined}>{b.status}</Chip>
+                      {b.status === 'scheduled' && b.scheduledFor ? (
+                        Date.parse(b.scheduledFor) <= Date.now()
+                          ? <Chip tone="warn" dot testId={`mb-due-${b.id}`}>due now</Chip>
+                          : <div className="muted" style={{ fontSize: 11 }}>{dateStr(b.scheduledFor)}</div>
+                      ) : null}
+                    </td>
                     <td className="num">{num(b.audience)}</td>
                     <td className="num">{num(b.delivered)}</td>
                     <td className="num">{b.delivered ? `${num(b.opened)} (${pct(b.opened, b.delivered)})` : '—'}</td>
@@ -149,7 +172,7 @@ function ComposeModal({ onClose }: { onClose: () => void }) {
   const [segmentId, setSegmentId] = useState(segments[0]?.id ?? '')
   const [kinds, setKinds] = useState<ChannelKind[]>(['messenger'])
   const [schedule, setSchedule] = useState(false)
-  const [when, setWhen] = useState(new Date(Date.now() + 864e5).toISOString().slice(0, 16))
+  const [when, setWhen] = useState(localDateTimeValue(new Date(Date.now() + 864e5)))
   const [err, setErr] = useState('')
 
   const seg = segments.find((x) => x.id === segmentId)

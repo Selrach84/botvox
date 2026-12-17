@@ -363,12 +363,22 @@ export interface Prefs {
   sidebarCollapsed: boolean
   /** Shown once; the explainer that teaches the two-workspace split. */
   seenDistinctionTour: boolean
+  /**
+   * Which role the app behaves as. The permission grid in Commerce settings used to be a
+   * placebo — it wrote state nothing read. Switching this makes the grid govern the app
+   * for real, which is also the only honest way to demonstrate it from a single account.
+   */
+  viewAsRole: Agent['role']
+  /**
+   * Channel scope for the Commerce workspace. 'all' means every connected channel; any
+   * other value narrows the inbox, orders, posts and the dashboard to that one channel.
+   */
+  channelScope: string
 }
 
 export interface AppState {
   version: number
   prefs: Prefs
-  activeChannelId: string
   // shared
   channels: ChannelAccount[]
   people: Person[]

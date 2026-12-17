@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Icon } from '../ui/icons'
 import {
-  Button, Card, Chip, Disambig, Field, Input, Modal, PageHead, Select, Switch, num, pct, toast, useConfirm,
+  Button, Card, Chip, Disambig, EmptyState, Field, Input, Modal, PageHead, Select, Switch, num, pct, toast, useConfirm,
 } from '../ui/primitives'
 import { automation } from '../state/actions'
 import { useApp } from '../state/store'
@@ -99,7 +99,14 @@ export function GrowthTools() {
             </Card>
           )
         })}
-        {s.growthTools.length === 0 ? <p className="muted">No growth tool yet.</p> : null}
+        {s.growthTools.length === 0 ? (
+          <EmptyState
+            icon="growth"
+            title="No growth tool yet"
+            body="Growth tools are the doors into the bot: a tracked link, an m.me address, a checkout tick box, a website widget or the API entry point. Each one enrols a subscriber and starts a flow."
+            action={<Button variant="primary" icon="plus" testId="gt-empty-new" onClick={() => setCreating(true)}>New growth tool</Button>}
+          />
+        ) : null}
       </div>
 
       {creating ? <NewToolModal onClose={() => setCreating(false)} /> : null}

@@ -5,6 +5,7 @@ import {
   clockStr, num, peso, timeAgo, toast,
 } from '../ui/primitives'
 import { bridge, commerce } from '../state/actions'
+import { blockedReason, can, inScope, insideWorkingHours } from '../state/permissions'
 import { useApp } from '../state/store'
 import { href, navigate, useLocation } from '../shell/router'
 import { customerStats, orderTotal } from './money'
@@ -24,11 +25,14 @@ export function Conversations() {
   const scrollRef = useRef<HTMLDivElement>(null)
 
   const me = s.agents.find((a) => a.role === 'owner') ?? s.agents[0]
+  const mayAnswer = can(s, 'inbox')
+  const openNow = insideWorkingHours(s)
 
   const list = useMemo(() => {
     const term = q.trim().toLowerCase()
     return s.conversations.filter((c) => {
       const p = s.people.find((x) => x.id === c.personId)
+      if (!inScope(c.channelId, s.prefs.channelScope)) return false
       if (channel !== 'all' && c.channelId !== channel) return false
       if (driven !== 'any' && c.drivenBy !== driven) return false
       if (filter === 'unread' && c.unread === 0) return false
@@ -62,10 +66,32 @@ export function Conversations() {
   const send = () => {
     const text = draft.trim()
     if (!conv || !me || !text) return
+    if (!mayAnswer) { toast(blockedReason(s, 'inbox'), 'bad'); return }
+    const wasUnassigned = conv.assigneeId === null
     commerce.sendMessage(conv.id, text, me.id)
     setDraft('')
-    toast('Reply sent — this thread is now human-driven.', 'ok')
+    const assignee = wasUnassigned && s.commerceSettings.autoAssign
+      ? s.agents.find((a) => a.id === (s.conversations.find((c) => c.id === conv.id)?.assigneeId ?? ''))
+      : undefined
+    toast(
+      assignee
+        ? `Reply sent — thread assigned to ${assignee.name} by round robin.`
+        : 'Reply sent — this thread is now human-driven.',
+      'ok',
+    )
   }
+
+  // "Pre-fill the composer automatically" used to be a setting nothing read.
+  useEffect(() => {
+    if (!conv || !person) return
+    if (!s.commerceSettings.aiAssistant.enabled || !s.commerceSettings.aiAssistant.autoSuggest) return
+    if (draft.length > 0) return
+    const lastMsg = conv.messages[conv.messages.length - 1]
+    if (!lastMsg || lastMsg.author !== 'customer') return
+    setDraft(suggestReply(lastMsg.text, s.commerceSettings.aiAssistant.tone))
+    // Only when the open thread changes; retyping over a user's own draft would be hostile.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [conv?.id])
 
   const select = (id: string) => navigate('/commerce/conversations', { c: id })
 
@@ -227,12 +253,26 @@ export function Conversations() {
                     <strong>A bot is driving this thread.</strong> Replies are coming from the flow
                     {flow ? <> <em>{flow.name}</em></> : null}, not from a teammate.
                   </p>
+                  <p data-testid="conv-bot-context">
+                    {s.botSettings.handover.enabled
+                      ? `Handover is on, so the bot will pass this to ${s.botSettings.handover.targetApp} when it runs out of answers.`
+                      : 'Handover is OFF in Bot settings, so the bot will keep this thread until a teammate takes it manually.'}
+                    {' '}
+                    {s.botSettings.workingHours.enabled
+                      ? openNow
+                        ? `The team is open right now (${s.botSettings.workingHours.from}–${s.botSettings.workingHours.to}).`
+                        : `The team is closed right now, so the bot is covering (${s.botSettings.workingHours.from}–${s.botSettings.workingHours.to}).`
+                      : 'Working hours are off, so the bot behaves the same at every hour.'}
+                  </p>
                   <p>Send a reply below and the thread becomes human-driven — or take it over explicitly:</p>
                   <div className="row" style={{ marginTop: 7 }}>
                     <Button
                       size="sm" variant="primary" icon="swap" testId="conv-takeover"
+                      disabled={!mayAnswer}
+                      title={mayAnswer ? 'Take this thread off the bot' : blockedReason(s, 'inbox')}
                       onClick={() => {
                         if (!me) return
+                        if (!mayAnswer) { toast(blockedReason(s, 'inbox'), 'bad'); return }
                         bridge.handoverToHuman(conv.id, me.id)
                         toast('Taken over — the bot stopped and this thread is yours.', 'ok')
                       }}
@@ -299,7 +339,13 @@ export function Conversations() {
                     onSubmitKey={send}
                   />
                 </div>
-                <Button variant="primary" icon="send" onClick={send} disabled={draft.trim().length === 0} testId="conv-send">Send</Button>
+                <Button
+                  variant="primary" icon="send" onClick={send} testId="conv-send"
+                  disabled={draft.trim().length === 0 || !mayAnswer}
+                  title={mayAnswer ? 'Send this reply' : blockedReason(s, 'inbox')}
+                >
+                  Send
+                </Button>
               </div>
               {conv.drivenBy === 'human' && s.flows.some((f) => f.status === 'live') ? (
                 <div className="row" style={{ marginTop: 8 }}>

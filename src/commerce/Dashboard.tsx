@@ -3,12 +3,24 @@ import { BarChart, Donut, LineChart } from '../ui/charts'
 import { ChannelIcon, Icon } from '../ui/icons'
 import { Button, Card, Chip, Disambig, PageHead, Stat, num, peso, pct, timeAgo, toast } from '../ui/primitives'
 import { shell } from '../state/actions'
+import { inScope } from '../state/permissions'
 import { href, navigate } from '../shell/router'
 import { useApp } from '../state/store'
 import { orderTotal } from './money'
 
 export function CommerceDashboard() {
-  const s = useApp()
+  const full = useApp()
+  // The topbar channel scope narrows the whole workspace, so every figure on this page is
+  // computed from the scoped slice rather than the whole world.
+  const s = useMemo(() => {
+    if (full.prefs.channelScope === 'all') return full
+    return {
+      ...full,
+      conversations: full.conversations.filter((c) => inScope(c.channelId, full.prefs.channelScope)),
+      orders: full.orders.filter((o) => inScope(o.channelId, full.prefs.channelScope)),
+      posts: full.posts.filter((p) => inScope(p.channelId, full.prefs.channelScope)),
+    }
+  }, [full])
 
   const m = useMemo(() => {
     const revenue = s.orders
@@ -86,6 +98,13 @@ export function CommerceDashboard() {
       <Disambig ws="commerce" crossTo={{ label: 'Looking for what the BOT did? Open Bot overview', href: href('/automation/overview'), to: 'automation' }}>
         <p><strong>This is the Commerce dashboard.</strong> Every number here is money, orders and human reply speed.</p>
         <p>It does not measure the bot. Flow entries, keyword hits and automated sends live in Automation.</p>
+        {full.prefs.channelScope !== 'all' ? (
+          <p data-testid="dash-scope-note">
+            <strong>Scoped to {full.channels.find((c) => c.id === full.prefs.channelScope)?.name ?? 'one channel'}.</strong>{' '}
+            {num(s.conversations.length)} of {num(full.conversations.length)} threads and {num(s.orders.length)} of {num(full.orders.length)} orders
+            are in view. Change it in the topbar.
+          </p>
+        ) : null}
       </Disambig>
 
       <div className="grid grid--4" style={{ marginBottom: 14 }}>

@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react'
 import { ChannelIcon, Icon } from '../ui/icons'
 import {
-  Button, Card, Chip, Disambig, Field, Input, Modal, PageHead, Segmented, Select, Textarea,
-  dateStr, num, timeAgo, toast, useConfirm,
+  Button, Card, Chip, Disambig, EmptyState, Field, Input, Modal, PageHead, Segmented, Select, Textarea,
+  dateStr, localDateTimeValue, num, timeAgo, toast, useConfirm,
 } from '../ui/primitives'
 import { commerce } from '../state/actions'
+import { inScope } from '../state/permissions'
 import { useApp } from '../state/store'
 import { href, navigate } from '../shell/router'
 import type { PostStatus } from '../state/types'
@@ -21,6 +22,7 @@ export function Posts() {
   const rows = useMemo(() => {
     const term = q.trim().toLowerCase()
     return s.posts.filter((p) =>
+      inScope(p.channelId, s.prefs.channelScope) &&
       (status === 'all' || p.status === status) &&
       (channel === 'all' || p.channelId === channel) &&
       (!term || p.text.toLowerCase().includes(term)))
@@ -62,7 +64,14 @@ export function Posts() {
       </div>
 
       <div className="grid grid--2">
-        {rows.length === 0 ? <p className="muted">No post matches.</p> : rows.map((p) => {
+        {rows.length === 0 ? (
+          <EmptyState
+            icon="post"
+            title="No post matches those filters"
+            body="Clear the search, widen the status filter, or write the first post for this page."
+            action={<Button variant="primary" icon="plus" testId="posts-empty-new" onClick={() => setComposing(true)}>New post</Button>}
+          />
+        ) : rows.map((p) => {
           const ch = s.channels.find((c) => c.id === p.channelId)
           const rules = s.commentRules.filter((r) => r.postId === p.id)
           return (
@@ -123,7 +132,7 @@ function PostModal({ mode, postId, onClose }: { mode: 'create' | 'edit'; postId?
   const [text, setText] = useState(existing?.text ?? '')
   const [channelId, setChannelId] = useState(existing?.channelId ?? s.channels.find((c) => c.connected)?.id ?? '')
   const [status, setStatus] = useState<PostStatus>(existing?.status ?? 'draft')
-  const [when, setWhen] = useState(existing ? existing.at.slice(0, 16) : new Date(Date.now() + 864e5).toISOString().slice(0, 16))
+  const [when, setWhen] = useState(localDateTimeValue(existing ? existing.at : new Date(Date.now() + 864e5)))
   const [err, setErr] = useState('')
 
   const save = () => {

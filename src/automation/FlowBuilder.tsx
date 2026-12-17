@@ -27,6 +27,7 @@ export function FlowBuilder() {
   const [selected, setSelected] = useState<string | null>(null)
   const [linkFrom, setLinkFrom] = useState<{ nodeId: string; option: number | null } | null>(null)
   const [creating, setCreating] = useState(false)
+  const [renaming, setRenaming] = useState<string | null>(null)
   const dragRef = useRef<{ id: string; dx: number; dy: number; x: number; y: number } | null>(null)
   // Live drag position, kept out of the store: committing on every pointermove meant one
   // JSON.stringify of the whole app state (and a localStorage write) per mouse pixel.
@@ -123,6 +124,7 @@ export function FlowBuilder() {
           <span className="muted" style={{ fontSize: 12 }} data-testid="fb-stats">
             {flow.nodes.length} nodes · {flow.edges.length} links · {num(flow.stats.entered)} entered · {pct(flow.stats.completed, flow.stats.entered)} completed
           </span>
+          <Button size="sm" icon="edit" testId="fb-rename" onClick={() => setRenaming(flow.name)}>Rename</Button>
           <Button size="sm" icon="copy" testId="fb-duplicate" onClick={() => { automation.duplicateFlow(flow.id); toast('Flow duplicated as a draft.', 'ok') }}>Duplicate</Button>
           <Button size="sm" icon="plus" testId="fb-new-flow" onClick={() => setCreating(true)}>New flow</Button>
           <Button size="sm" variant="danger" icon="trash" title="Delete this flow" testId="fb-delete-flow"
@@ -258,6 +260,28 @@ export function FlowBuilder() {
         />
       ) : null}
       {creating ? <NewFlowModal onClose={() => setCreating(false)} /> : null}
+      {renaming !== null ? (
+        <Modal
+          title="Rename flow"
+          sub="The name appears in triggers, sequences, growth tools, pushes and the menu."
+          onClose={() => setRenaming(null)}
+          testId="fb-rename-modal"
+          footer={<>
+            <Button onClick={() => setRenaming(null)} testId="fb-rename-cancel">Cancel</Button>
+            <Button variant="primary" icon="check" testId="fb-rename-save" onClick={() => {
+              const name = renaming.trim()
+              if (name.length < 2) { toast('Give the flow a name of at least two characters.', 'bad'); return }
+              automation.renameFlow(flow.id, name)
+              toast(`Renamed to "${name}".`, 'ok')
+              setRenaming(null)
+            }}>Save name</Button>
+          </>}
+        >
+          <Field label="Flow name">
+            <Input value={renaming} onChange={setRenaming} testId="fb-rename-input" />
+          </Field>
+        </Modal>
+      ) : null}
       {confirm.node}
     </div>
   )

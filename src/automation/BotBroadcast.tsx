@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Icon } from '../ui/icons'
 import {
   Button, Card, Chip, Disambig, Field, Input, Modal, PageHead, Select, Switch, Th,
-  num, pct, toast, useConfirm,
+  localDateTimeValue, num, pct, toast, useConfirm,
 } from '../ui/primitives'
 import { automation } from '../state/actions'
 import { useApp } from '../state/store'
@@ -161,7 +161,7 @@ function ComposeModal({ onClose }: { onClose: () => void }) {
   const [messageTag, setMessageTag] = useState<BotBroadcast['messageTag']>('NONE')
   const [inside, setInside] = useState(true)
   const [schedule, setSchedule] = useState(false)
-  const [when, setWhen] = useState(new Date(Date.now() + 864e5).toISOString().slice(0, 16))
+  const [when, setWhen] = useState(localDateTimeValue(new Date(Date.now() + 864e5)))
   const [err, setErr] = useState('')
 
   const seg = segments.find((x) => x.id === segmentId)

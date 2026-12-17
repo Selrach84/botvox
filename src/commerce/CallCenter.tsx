@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Icon } from '../ui/icons'
 import {
-  Avatar, Button, Card, Chip, Disambig, Modal, PageHead, Select, Th, dateStr, num, timeAgo, toast, useSort,
+  Avatar, Button, Card, Chip, Disambig, Field, Input, Modal, PageHead, Select, Th, dateStr, num, timeAgo, toast, useSort,
 } from '../ui/primitives'
 import { commerce } from '../state/actions'
 import { useApp } from '../state/store'
@@ -119,6 +119,8 @@ function DialModal({ onClose }: { onClose: () => void }) {
   const s = useApp()
   const [personId, setPersonId] = useState(s.people[0]?.id ?? '')
   const [direction, setDirection] = useState<'inbound' | 'outbound'>('outbound')
+  const [outcome, setOutcome] = useState<'answered' | 'missed' | 'voicemail'>('answered')
+  const [minutes, setMinutes] = useState('3')
   const me = s.agents.find((a) => a.role === 'owner') ?? s.agents[0]
   const person = s.people.find((p) => p.id === personId)
 
@@ -133,8 +135,14 @@ function DialModal({ onClose }: { onClose: () => void }) {
           <Button onClick={onClose} testId="dial-cancel">Cancel</Button>
           <Button variant="primary" icon="phone" testId="dial-start" onClick={() => {
             if (!person || !me) return
-            commerce.logCall(person.id, direction, me.id)
-            toast(`Call with ${person.name} logged.`, 'ok')
+            const secs = Math.round((Number(minutes) || 0) * 60)
+            commerce.logCall(person.id, direction, me.id, outcome, secs)
+            toast(
+              outcome === 'answered'
+                ? `${fmtDuration(secs)} call with ${person.name} logged.`
+                : `Call with ${person.name} logged as ${outcome}.`,
+              'ok',
+            )
             onClose()
           }}>Log call</Button>
         </>
@@ -144,6 +152,19 @@ function DialModal({ onClose }: { onClose: () => void }) {
         options={s.people.map((p) => ({ value: p.id, label: `${p.name} · ${p.phone}` }))} />
       <Select value={direction} onChange={setDirection} testId="dial-direction"
         options={[{ value: 'outbound' as const, label: 'Outbound' }, { value: 'inbound' as const, label: 'Inbound' }]} />
+      <Field label="Outcome" hint="A missed or voicemail call records no duration and no agent.">
+        <Select value={outcome} onChange={setOutcome} testId="dial-outcome"
+          options={[
+            { value: 'answered' as const, label: 'Answered' },
+            { value: 'missed' as const, label: 'Missed' },
+            { value: 'voicemail' as const, label: 'Voicemail' },
+          ]} />
+      </Field>
+      {outcome === 'answered' ? (
+        <Field label="Length, in minutes" hint="Feeds the average-length and pick-up figures above.">
+          <Input value={minutes} onChange={setMinutes} type="number" min={0} testId="dial-minutes" />
+        </Field>
+      ) : null}
       {person ? <p className="muted" style={{ margin: 0, fontSize: 12.5 }}>Dialing {person.phone}</p> : null}
     </Modal>
   )

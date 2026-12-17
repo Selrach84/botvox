@@ -108,7 +108,7 @@ export function Shell({ children }: { children: ReactNode }) {
   }, [s])
 
   const me = s.agents.find((a) => a.role === 'owner') ?? s.agents[0]
-  const activeChannel = s.channels.find((c) => c.id === s.activeChannelId) ?? s.channels[0]
+  const scopeChannel = s.channels.find((c) => c.id === s.prefs.channelScope) ?? null
 
   const paletteActions = useMemo(() => [
     {
@@ -154,6 +154,17 @@ export function Shell({ children }: { children: ReactNode }) {
         <span className="ribbon__sep">·</span>
         <span className="ribbon__role">{WORKSPACES[ws].lineage}</span>
         <span className="ribbon__spacer" />
+        {s.prefs.viewAsRole !== 'owner' ? (
+          <button
+            type="button"
+            className="ribbon__help"
+            data-testid="ribbon-role"
+            title="Permissions are being enforced for this role. Click to change it."
+            onClick={() => navigate('/commerce/settings')}
+          >
+            <Icon name="shield" size={12} /> acting as {s.prefs.viewAsRole}
+          </button>
+        ) : null}
         <button type="button" className="ribbon__help" data-testid="ribbon-help" onClick={() => setDistinctionOpen(true)}>
           <Icon name="question" size={12} /> What’s the difference?
         </button>
@@ -249,18 +260,30 @@ export function Shell({ children }: { children: ReactNode }) {
 
         <div className="topbar__spacer" />
 
-        <div className="row" style={{ gap: 6 }}>
-          <span className="chip" title={`Active channel: ${activeChannel?.name ?? 'none'}`}>
-            {activeChannel ? <ChannelIcon kind={activeChannel.kind} size={13} /> : null}
-            <span className="nowrap">{activeChannel?.name ?? 'No channel'}</span>
-          </span>
-          <Select
-            value={s.activeChannelId}
-            onChange={(v) => shell.setActiveChannel(v)}
-            testId="channel-switcher"
-            options={s.channels.map((c) => ({ value: c.id, label: `${c.name}${c.connected ? '' : ' (disconnected)'}` }))}
-          />
-        </div>
+        {/* Channel scope really narrows Commerce: the inbox, orders, posts and the
+            dashboard all read it. It is hidden in Automation, where flows are bound to a
+            channel of their own and a second scope would only confuse. */}
+        {ws === 'commerce' ? (
+          <div className="row" style={{ gap: 6 }}>
+            <span className="chip" data-tone={scopeChannel ? 'accent' : undefined} title="Everything in Commerce is filtered to this channel">
+              {scopeChannel ? <ChannelIcon kind={scopeChannel.kind} size={13} /> : <Icon name="channels" size={12} />}
+              <span className="nowrap">{scopeChannel ? scopeChannel.name : 'All channels'}</span>
+            </span>
+            <Select
+              value={s.prefs.channelScope}
+              onChange={(v) => {
+                shell.setChannelScope(v)
+                const c = s.channels.find((x) => x.id === v)
+                toast(c ? `Commerce is now scoped to ${c.name}.` : 'Commerce is showing every channel.')
+              }}
+              testId="channel-scope"
+              options={[
+                { value: 'all', label: 'All channels' },
+                ...s.channels.map((c) => ({ value: c.id, label: `${c.name}${c.connected ? '' : ' (disconnected)'}` })),
+              ]}
+            />
+          </div>
+        ) : null}
 
         <button type="button" className="search" onClick={() => setPaletteOpen(true)} data-testid="open-palette">
           <Icon name="search" size={15} />

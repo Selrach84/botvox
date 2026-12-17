@@ -5,6 +5,7 @@ import {
   toast, useConfirm,
 } from '../ui/primitives'
 import { commerce, shell } from '../state/actions'
+import { blockedReason, can } from '../state/permissions'
 import { resetState, useApp } from '../state/store'
 import { href } from '../shell/router'
 import type { Agent } from '../state/types'
@@ -31,6 +32,7 @@ export function CommerceSettingsScreen() {
   const cs = s.commerceSettings
   const confirm = useConfirm()
 
+  const maySettings = can(s, 'settings')
   const [name, setName] = useState(cs.businessName)
   const [tz, setTz] = useState(cs.timezone)
   const [newTag, setNewTag] = useState('')
@@ -47,6 +49,19 @@ export function CommerceSettingsScreen() {
         <p>Handover, working hours, AI reply and default flows are bot behaviour and live in Automation.</p>
       </Disambig>
 
+      {!maySettings ? (
+        <div className="disambig" style={{ borderLeftColor: 'var(--bad)' }} data-testid="cset-blocked">
+          <span className="disambig__ico" style={{ color: 'var(--bad)' }}><Icon name="shield" size={17} /></span>
+          <div className="disambig__body">
+            <p><strong>{blockedReason(s, 'settings')}</strong></p>
+            <p>
+              Business details, tags, templates and routing are read-only for this role. Display options are
+              personal, so they stay editable. Switch role under Permissions.
+            </p>
+          </div>
+        </div>
+      ) : null}
+
       <Tabs tabs={TABS} active={tab} onChange={setTab} idPrefix="cset-tab" />
 
       {tab === 'general' ? (
@@ -58,7 +73,7 @@ export function CommerceSettingsScreen() {
               options={[{ value: 'PHP', label: 'PHP — Philippine peso' }, { value: 'VND', label: 'VND — Vietnamese dong' }, { value: 'USD', label: 'USD — US dollar' }]} />
           </Field>
           <div className="row">
-            <Button variant="primary" icon="check" testId="cset-save" onClick={() => {
+            <Button variant="primary" icon="check" testId="cset-save" disabled={!maySettings} title={maySettings ? 'Save business details' : blockedReason(s, 'settings')} onClick={() => {
               commerce.updateSettings({ businessName: name.trim() || cs.businessName, timezone: tz.trim() || cs.timezone })
               toast('Business details saved.', 'ok')
             }}>Save</Button>
@@ -76,7 +91,7 @@ export function CommerceSettingsScreen() {
             <div style={{ width: 120 }}>
               <Field label="Colour"><Input value={newTagColor} onChange={setNewTagColor} testId="cset-tag-color" /></Field>
             </div>
-            <Button icon="plus" testId="cset-tag-add" onClick={() => {
+            <Button icon="plus" testId="cset-tag-add" disabled={!maySettings} title={maySettings ? 'Add a tag' : blockedReason(s, 'settings')} onClick={() => {
               if (!newTag.trim()) { toast('Give the tag a name.', 'bad'); return }
               commerce.addTag(newTag.trim(), newTagColor); setNewTag(''); toast('Tag added.', 'ok')
             }}>Add tag</Button>
@@ -109,7 +124,7 @@ export function CommerceSettingsScreen() {
               <Field label="Shortcut"><Input value={tplShort} onChange={setTplShort} placeholder="/stock" testId="cset-tpl-shortcut" /></Field>
             </div>
             <Field label="Text"><Input value={tplText} onChange={setTplText} placeholder="Still available po! Reserve ko ba?" testId="cset-tpl-text" /></Field>
-            <Button icon="plus" testId="cset-tpl-add" onClick={() => {
+            <Button icon="plus" testId="cset-tpl-add" disabled={!maySettings} title={maySettings ? 'Add a template' : blockedReason(s, 'settings')} onClick={() => {
               if (!tplShort.trim() || !tplText.trim()) { toast('Both a shortcut and its text are needed.', 'bad'); return }
               commerce.addReplyTemplate(tplShort.trim(), tplText.trim())
               setTplShort(''); setTplText(''); toast('Template added.', 'ok')
@@ -185,7 +200,31 @@ export function CommerceSettingsScreen() {
       ) : null}
 
       {tab === 'permissions' ? (
-        <Card title="Permissions" sub="What each role may do. Changes apply immediately." icon="shield" flush>
+        <>
+        <Card title="Act as a role" sub="The grid below governs the real app. Switch role here to see it bite." icon="eye">
+          <Field
+            label="Behave as"
+            hint={s.prefs.viewAsRole === 'owner'
+              ? 'Owner holds every permission, so nothing is blocked right now.'
+              : `Controls this role may not use are disabled across the app, with the reason on hover.`}
+          >
+            <Select
+              value={s.prefs.viewAsRole}
+              onChange={(v) => { shell.setViewAsRole(v); toast(`Now acting as ${v}.`, 'ok') }}
+              testId="cset-viewas"
+              options={ROLES.map((r) => ({ value: r, label: r }))}
+            />
+          </Field>
+          <div className="row row--wrap" style={{ gap: 6 }}>
+            {PERMS.map((p) => (
+              <Chip key={p} tone={cs.permissions[s.prefs.viewAsRole][p] ? 'ok' : 'bad'} dot>
+                {p}: {cs.permissions[s.prefs.viewAsRole][p] ? 'allowed' : 'blocked'}
+              </Chip>
+            ))}
+          </div>
+        </Card>
+        <div style={{ height: 14 }} />
+        <Card title="Permissions" sub="What each role may do. Changes apply immediately to the app, not just to this table." icon="shield" flush>
           <div className="table-wrap">
             <table className="table">
               <thead><tr><th>Role</th>{PERMS.map((p) => <th key={p} style={{ textTransform: 'capitalize' }}>{p}</th>)}</tr></thead>
@@ -213,6 +252,7 @@ export function CommerceSettingsScreen() {
             </table>
           </div>
         </Card>
+        </>
       ) : null}
 
       {tab === 'ai' ? (

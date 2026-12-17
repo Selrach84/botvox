@@ -1,6 +1,7 @@
+import { nextAssignee } from './permissions'
 import { setState, uid } from './store'
 import type {
-  AppState, BotBroadcast, BotSettings, CommentRule, ConversationStatus, ConversationTag,
+  AppState, BotBroadcast, BotSettings, CallLog, CommentRule, ConversationStatus, ConversationTag,
   Flow, FlowNode, FlowNodeKind, GrowthTool, MarketingBroadcast, MenuItem, Order, OrderStatus, Person,
   Post, Product, Prefs, Sequence, Trigger,
 } from './types'
@@ -23,7 +24,10 @@ const replace = <T extends { id: string }>(xs: T[], id: string, fn: (x: T) => T)
 
 export const shell = {
   setPrefs: (p: Partial<Prefs>) => patch((s) => ({ prefs: { ...s.prefs, ...p } })),
-  setActiveChannel: (id: string) => patch(() => ({ activeChannelId: id })),
+  /** Narrow the whole Commerce workspace to one channel, or 'all' for every channel. */
+  setChannelScope: (id: string) => patch((s) => ({ prefs: { ...s.prefs, channelScope: id } })),
+  setViewAsRole: (role: AppState['prefs']['viewAsRole']) =>
+    patch((s) => ({ prefs: { ...s.prefs, viewAsRole: role } })),
   toggleChannelConnected: (id: string) =>
     patch((s) => ({
       channels: replace(s.channels, id, (c) => ({
@@ -54,6 +58,10 @@ export const commerce = {
         // A human replying takes the thread off the bot. This is the handover, made real.
         drivenBy: 'human' as const,
         activeFlowId: null,
+        // "Auto-assign on first customer message" and the round-robin rotation used to be
+        // settings nothing read. An unassigned thread now picks up the next agent in the
+        // rotation the moment a human answers it.
+        assigneeId: c.assigneeId ?? (s.commerceSettings.autoAssign ? nextAssignee(s) : null),
       })),
     })),
 
@@ -174,10 +182,26 @@ export const commerce = {
   deleteMarketingBroadcast: (id: string) =>
     patch((s) => ({ marketingBroadcasts: s.marketingBroadcasts.filter((b) => b.id !== id) })),
 
-  logCall: (personId: string, direction: 'inbound' | 'outbound', agentId: string) =>
+  /**
+   * Every logged call used to be recorded as answered with zero duration, which inflated
+   * the pick-up rate and dragged the average length to nothing. The caller states both now.
+   */
+  logCall: (
+    personId: string,
+    direction: 'inbound' | 'outbound',
+    agentId: string,
+    outcome: CallLog['outcome'] = 'answered',
+    durationSec = 0,
+  ) =>
     patch((s) => ({
       calls: [
-        { id: uid('cl'), personId, direction, durationSec: 0, at: new Date().toISOString(), outcome: 'answered' as const, agentId },
+        {
+          id: uid('cl'), personId, direction,
+          durationSec: outcome === 'answered' ? Math.max(0, Math.round(durationSec)) : 0,
+          at: new Date().toISOString(),
+          outcome,
+          agentId: outcome === 'answered' ? agentId : null,
+        },
         ...s.calls,
       ],
     })),

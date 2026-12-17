@@ -45,6 +45,16 @@ export const dateStr = (iso: string): string =>
 export const clockStr = (iso: string): string =>
   new Date(iso).toLocaleTimeString(getFormat().locale, { hour: '2-digit', minute: '2-digit' })
 
+/**
+ * A value for `<input type="datetime-local">`. Slicing an ISO string gives UTC, so an
+ * edited schedule drifted by the local offset every time it was re-saved.
+ */
+export const localDateTimeValue = (d: Date | string): string => {
+  const x = typeof d === 'string' ? new Date(d) : d
+  const p = (n: number) => String(n).padStart(2, '0')
+  return `${x.getFullYear()}-${p(x.getMonth() + 1)}-${p(x.getDate())}T${p(x.getHours())}:${p(x.getMinutes())}`
+}
+
 export const initials = (name: string): string =>
   name.split(/\s+/).slice(0, 2).map((w) => w.charAt(0)).join('').toUpperCase() || '?'
 

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Icon } from '../ui/icons'
 import {
-  Button, Card, Chip, Disambig, Field, Input, Modal, PageHead, Select, Switch, num, toast, useConfirm,
+  Button, Card, Chip, Disambig, EmptyState, Field, Input, Modal, PageHead, Select, Switch, num, toast, useConfirm,
 } from '../ui/primitives'
 import { automation } from '../state/actions'
 import { useApp } from '../state/store'
@@ -28,7 +28,12 @@ export function Sequences() {
 
       <div className="grid grid--2">
         {s.sequences.length === 0 ? (
-          <p className="muted">No sequence yet.</p>
+          <EmptyState
+            icon="sequence"
+            title="No sequence yet"
+            body="A sequence enrols a subscriber once, then runs flow, wait, flow on a clock. For a one-off push to a whole segment, use Bot broadcast instead."
+            action={<Button variant="primary" icon="plus" testId="sq-empty-new" onClick={() => setCreating(true)}>New sequence</Button>}
+          />
         ) : s.sequences.map((sq) => {
           const totalHours = sq.steps.reduce((a, st) => a + st.delayHours, 0)
           return (

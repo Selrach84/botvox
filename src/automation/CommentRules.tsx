@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { ChannelIcon, Icon } from '../ui/icons'
 import {
-  Button, Card, Chip, Disambig, Field, Input, Modal, PageHead, Select, Switch, Textarea,
+  Button, Card, Chip, Disambig, EmptyState, Field, Input, Modal, PageHead, Select, Switch, Textarea,
   num, toast, useConfirm,
 } from '../ui/primitives'
 import { automation } from '../state/actions'
@@ -51,7 +51,14 @@ export function CommentRules() {
       </div>
 
       <div className="grid grid--2">
-        {rows.length === 0 ? <p className="muted">No rule matches.</p> : rows.map((r) => {
+        {rows.length === 0 ? (
+          <EmptyState
+            icon="comment"
+            title="No comment rule here"
+            body="A comment rule answers a post's comments automatically: a public reply, a private flow, auto-hide for spam. Keywords typed in a direct message are a different engine — those are Triggers."
+            action={<Button variant="primary" icon="plus" testId="cr-empty-new" onClick={() => setCreating(true)}>New rule</Button>}
+          />
+        ) : rows.map((r) => {
           const post = s.posts.find((p) => p.id === r.postId)
           const ch = post ? s.channels.find((c) => c.id === post.channelId) : null
           const flow = r.privateReplyFlowId ? s.flows.find((f) => f.id === r.privateReplyFlowId) : null

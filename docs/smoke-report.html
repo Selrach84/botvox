@@ -85,10 +85,10 @@
   <span class="verdict GREEN">GREEN</span>
   <div class="cards">
     <div class="card"><div class="l">Routes</div><div class="n">22/22</div><div class="f">rendered with real content</div></div>
-    <div class="card"><div class="l">Controls exercised</div><div class="n">1181</div><div class="f">every visible, enabled control</div></div>
-    <div class="card"><div class="l">Controls functional</div><div class="n">1181</div><div class="f">100% produced an observable effect</div></div>
+    <div class="card"><div class="l">Controls exercised</div><div class="n">1172</div><div class="f">every visible, enabled control</div></div>
+    <div class="card"><div class="l">Controls functional</div><div class="n">1172</div><div class="f">100% produced an observable effect</div></div>
     <div class="card"><div class="l">Dead controls</div><div class="n" style="color:var(--ok)">0</div><div class="f">rendered but did nothing</div></div>
-    <div class="card"><div class="l">Behaviour checks</div><div class="n">25/25</div><div class="f">named assertions</div></div>
+    <div class="card"><div class="l">Behaviour checks</div><div class="n">30/30</div><div class="f">named assertions</div></div>
     <div class="card"><div class="l">Console errors</div><div class="n" style="color:var(--ok)">0</div><div class="f">during the whole run</div></div>
   </div>
 </header>
@@ -201,7 +201,7 @@
   <tr class="">
     <td><code>zero-external-network</code></td>
     <td>all 22 routes visited with no off-origin request</td>
-    <td class="ev">origin http://127.0.0.1:52257/</td>
+    <td class="ev">origin http://127.0.0.1:54622/</td>
     <td><span class="pill ok">PASS</span></td>
   </tr>
   <tr class="">
@@ -262,6 +262,36 @@
     <td><code>palette-finds-comment-rules</code></td>
     <td>searching &quot;MINE&quot; surfaces the comment-rule engine, not only DM triggers</td>
     <td class="ev">Automation · triggers (direct messages) | Automation · comment rules (post comments) | Commerce · conversations | Commer</td>
+    <td><span class="pill ok">PASS</span></td>
+  </tr>
+  <tr class="">
+    <td><code>permissions-govern</code></td>
+    <td>the grid governs the app: viewer is blocked from orders and broadcast but may reply, and revoking inbox in the grid disables Send immediately</td>
+    <td class="ev">ribbon &quot;acting as viewer&quot; · blocked reason &quot;The viewer role cannot answer conversations. Change it in Commerce set&quot;</td>
+    <td><span class="pill ok">PASS</span></td>
+  </tr>
+  <tr class="">
+    <td><code>channel-scope-narrows</code></td>
+    <td>scoping to one channel narrows the inbox to exactly its threads and the dashboard says it is scoped</td>
+    <td class="ev">44 -&gt; 8 threads for Manila Thrift Co.</td>
+    <td><span class="pill ok">PASS</span></td>
+  </tr>
+  <tr class="">
+    <td><code>call-outcome-recorded</code></td>
+    <td>the call stored the stated outcome and a real 7-minute duration, and the length field hides for a missed call</td>
+    <td class="ev">durationSec=420</td>
+    <td><span class="pill ok">PASS</span></td>
+  </tr>
+  <tr class="">
+    <td><code>flow-rename-works</code></td>
+    <td>the flow was renamed and the new name shows wherever it is referenced</td>
+    <td class="ev">triggers page shows it: true</td>
+    <td><span class="pill ok">PASS</span></td>
+  </tr>
+  <tr class="">
+    <td><code>kanban-touch-usable</code></td>
+    <td>the stage stepper moves a card one stage with a tap, no drag needed</td>
+    <td class="ev">#MT4166: confirmed -&gt; packed</td>
     <td><span class="pill ok">PASS</span></td>
   </tr></tbody>
 </table>
@@ -401,7 +431,7 @@
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
             <td><span class="pill ok">PASS</span></td>
           </tr><tr class="">
-            <td><code>channel-switcher</code><div class="lbl">Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri</div></td>
+            <td><code>channel-scope</code><div class="lbl">All channelsManila Thrift Co.Manila Thrift IGThrift Supportmanilathrif</div></td>
             <td>select</td>
             <td>clicked</td>
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
@@ -575,7 +605,7 @@
       <span class="grow"></span>
       <span class="pill ok">rendered</span>
       <span class="pill ok">distinction note</span>
-      <span class="pill">99 controls</span>
+      <span class="pill">100 controls</span>
       <span class="pill ok">0 dead</span>
     </summary>
     <div class="rbody">
@@ -686,7 +716,7 @@
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
             <td><span class="pill ok">PASS</span></td>
           </tr><tr class="">
-            <td><code>channel-switcher</code><div class="lbl">Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri</div></td>
+            <td><code>channel-scope</code><div class="lbl">All channelsManila Thrift Co.Manila Thrift IGThrift Supportmanilathrif</div></td>
             <td>select</td>
             <td>clicked</td>
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
@@ -1106,8 +1136,14 @@
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
             <td><span class="pill ok">PASS</span></td>
           </tr><tr class="">
-            <td><code>conv-composer</code><div class="lbl"></div></td>
+            <td><code>conv-composer</code><div class="lbl">Hi po! Sending the measurement chart now — which size are you after? �</div></td>
             <td>textarea</td>
+            <td>clicked</td>
+            <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
+            <td><span class="pill ok">PASS</span></td>
+          </tr><tr class="">
+            <td><code>conv-send</code><div class="lbl">Send this reply</div></td>
+            <td>button</td>
             <td>clicked</td>
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
             <td><span class="pill ok">PASS</span></td>
@@ -1307,7 +1343,7 @@
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
             <td><span class="pill ok">PASS</span></td>
           </tr><tr class="">
-            <td><code>channel-switcher</code><div class="lbl">Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri</div></td>
+            <td><code>channel-scope</code><div class="lbl">All channelsManila Thrift Co.Manila Thrift IGThrift Supportmanilathrif</div></td>
             <td>select</td>
             <td>clicked</td>
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
@@ -1349,7 +1385,7 @@
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
             <td><span class="pill ok">PASS</span></td>
           </tr><tr class="">
-            <td><code>orders-new</code><div class="lbl">New order</div></td>
+            <td><code>orders-new</code><div class="lbl">Create an order</div></td>
             <td>button</td>
             <td>clicked</td>
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
@@ -1910,7 +1946,7 @@
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
             <td><span class="pill ok">PASS</span></td>
           </tr><tr class="">
-            <td><code>channel-switcher</code><div class="lbl">Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri</div></td>
+            <td><code>channel-scope</code><div class="lbl">All channelsManila Thrift Co.Manila Thrift IGThrift Supportmanilathrif</div></td>
             <td>select</td>
             <td>clicked</td>
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
@@ -2711,7 +2747,7 @@
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
             <td><span class="pill ok">PASS</span></td>
           </tr><tr class="">
-            <td><code>channel-switcher</code><div class="lbl">Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri</div></td>
+            <td><code>channel-scope</code><div class="lbl">All channelsManila Thrift Co.Manila Thrift IGThrift Supportmanilathrif</div></td>
             <td>select</td>
             <td>clicked</td>
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
@@ -3194,7 +3230,7 @@
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
             <td><span class="pill ok">PASS</span></td>
           </tr><tr class="">
-            <td><code>channel-switcher</code><div class="lbl">Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri</div></td>
+            <td><code>channel-scope</code><div class="lbl">All channelsManila Thrift Co.Manila Thrift IGThrift Supportmanilathrif</div></td>
             <td>select</td>
             <td>clicked</td>
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
@@ -3520,7 +3556,7 @@
         <dt>html[data-workspace]</dt><dd><code>commerce</code></dd>
         <dt>Ribbon reads</dt><dd><code>Commerce</code></dd>
         <dt>Topbar chip reads</dt><dd><code>Commerce</code></dd>
-        <dt>Rendered elements</dt><dd>241</dd>
+        <dt>Rendered elements</dt><dd>245</dd>
         <dt>Confusable twin</dt><dd><code>a.broadcast</code></dd>
       </dl>
       <table class="ctl">
@@ -3623,7 +3659,7 @@
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
             <td><span class="pill ok">PASS</span></td>
           </tr><tr class="">
-            <td><code>channel-switcher</code><div class="lbl">Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri</div></td>
+            <td><code>channel-scope</code><div class="lbl">All channelsManila Thrift Co.Manila Thrift IGThrift Supportmanilathrif</div></td>
             <td>select</td>
             <td>clicked</td>
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
@@ -3653,7 +3689,7 @@
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
             <td><span class="pill ok">PASS</span></td>
           </tr><tr class="">
-            <td><code>mb-new</code><div class="lbl">New broadcast</div></td>
+            <td><code>mb-new</code><div class="lbl">Compose a marketing broadcast</div></td>
             <td>button</td>
             <td>clicked</td>
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
@@ -3848,7 +3884,7 @@
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
             <td><span class="pill ok">PASS</span></td>
           </tr><tr class="">
-            <td><code>channel-switcher</code><div class="lbl">Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri</div></td>
+            <td><code>channel-scope</code><div class="lbl">All channelsManila Thrift Co.Manila Thrift IGThrift Supportmanilathrif</div></td>
             <td>select</td>
             <td>clicked</td>
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
@@ -4049,7 +4085,7 @@
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
             <td><span class="pill ok">PASS</span></td>
           </tr><tr class="">
-            <td><code>channel-switcher</code><div class="lbl">Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri</div></td>
+            <td><code>channel-scope</code><div class="lbl">All channelsManila Thrift Co.Manila Thrift IGThrift Supportmanilathrif</div></td>
             <td>select</td>
             <td>clicked</td>
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
@@ -4286,7 +4322,7 @@
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
             <td><span class="pill ok">PASS</span></td>
           </tr><tr class="">
-            <td><code>channel-switcher</code><div class="lbl">Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri</div></td>
+            <td><code>channel-scope</code><div class="lbl">All channelsManila Thrift Co.Manila Thrift IGThrift Supportmanilathrif</div></td>
             <td>select</td>
             <td>clicked</td>
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
@@ -4583,7 +4619,7 @@
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
             <td><span class="pill ok">PASS</span></td>
           </tr><tr class="">
-            <td><code>channel-switcher</code><div class="lbl">Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri</div></td>
+            <td><code>channel-scope</code><div class="lbl">All channelsManila Thrift Co.Manila Thrift IGThrift Supportmanilathrif</div></td>
             <td>select</td>
             <td>clicked</td>
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
@@ -4685,7 +4721,7 @@
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
             <td><span class="pill ok">PASS</span></td>
           </tr><tr class="">
-            <td><code>cset-save</code><div class="lbl">Save</div></td>
+            <td><code>cset-save</code><div class="lbl">Save business details</div></td>
             <td>button</td>
             <td>clicked</td>
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
@@ -4703,7 +4739,7 @@
       <span class="grow"></span>
       <span class="pill ok">rendered</span>
       <span class="pill ok">distinction note</span>
-      <span class="pill">37 controls</span>
+      <span class="pill">36 controls</span>
       <span class="pill ok">0 dead</span>
     </summary>
     <div class="rbody">
@@ -4810,12 +4846,6 @@
           </tr><tr class="">
             <td><code>nav-toggle</code><div class="lbl">Open navigation</div></td>
             <td>button</td>
-            <td>clicked</td>
-            <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
-            <td><span class="pill ok">PASS</span></td>
-          </tr><tr class="">
-            <td><code>channel-switcher</code><div class="lbl">Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri</div></td>
-            <td>select</td>
             <td>clicked</td>
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
             <td><span class="pill ok">PASS</span></td>
@@ -4960,7 +4990,7 @@
         <dt>html[data-workspace]</dt><dd><code>automation</code></dd>
         <dt>Ribbon reads</dt><dd><code>Automation</code></dd>
         <dt>Topbar chip reads</dt><dd><code>Automation</code></dd>
-        <dt>Rendered elements</dt><dd>173</dd>
+        <dt>Rendered elements</dt><dd>176</dd>
         <dt>Confusable twin</dt><dd><span class="muted">none</span></dd>
       </dl>
       <table class="ctl">
@@ -5063,12 +5093,6 @@
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
             <td><span class="pill ok">PASS</span></td>
           </tr><tr class="">
-            <td><code>channel-switcher</code><div class="lbl">Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri</div></td>
-            <td>select</td>
-            <td>clicked</td>
-            <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
-            <td><span class="pill ok">PASS</span></td>
-          </tr><tr class="">
             <td><code>open-palette</code><div class="lbl">Search or jump to…⌘K</div></td>
             <td>button</td>
             <td>clicked</td>
@@ -5101,6 +5125,12 @@
           </tr><tr class="">
             <td><code>fb-status</code><div class="lbl">LivePausedDraft</div></td>
             <td>select</td>
+            <td>clicked</td>
+            <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
+            <td><span class="pill ok">PASS</span></td>
+          </tr><tr class="">
+            <td><code>fb-rename</code><div class="lbl">Rename</div></td>
+            <td>button</td>
             <td>clicked</td>
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
             <td><span class="pill ok">PASS</span></td>
@@ -5297,7 +5327,7 @@
       <span class="grow"></span>
       <span class="pill ok">rendered</span>
       <span class="pill ok">distinction note</span>
-      <span class="pill">52 controls</span>
+      <span class="pill">51 controls</span>
       <span class="pill ok">0 dead</span>
     </summary>
     <div class="rbody">
@@ -5404,12 +5434,6 @@
           </tr><tr class="">
             <td><code>nav-toggle</code><div class="lbl">Open navigation</div></td>
             <td>button</td>
-            <td>clicked</td>
-            <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
-            <td><span class="pill ok">PASS</span></td>
-          </tr><tr class="">
-            <td><code>channel-switcher</code><div class="lbl">Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri</div></td>
-            <td>select</td>
             <td>clicked</td>
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
             <td><span class="pill ok">PASS</span></td>
@@ -5636,7 +5660,7 @@
       <span class="grow"></span>
       <span class="pill ok">rendered</span>
       <span class="pill ok">distinction note</span>
-      <span class="pill">39 controls</span>
+      <span class="pill">38 controls</span>
       <span class="pill ok">0 dead</span>
     </summary>
     <div class="rbody">
@@ -5743,12 +5767,6 @@
           </tr><tr class="">
             <td><code>nav-toggle</code><div class="lbl">Open navigation</div></td>
             <td>button</td>
-            <td>clicked</td>
-            <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
-            <td><span class="pill ok">PASS</span></td>
-          </tr><tr class="">
-            <td><code>channel-switcher</code><div class="lbl">Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri</div></td>
-            <td>select</td>
             <td>clicked</td>
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
             <td><span class="pill ok">PASS</span></td>
@@ -5897,7 +5915,7 @@
       <span class="grow"></span>
       <span class="pill ok">rendered</span>
       <span class="pill ok">distinction note</span>
-      <span class="pill">36 controls</span>
+      <span class="pill">35 controls</span>
       <span class="pill ok">0 dead</span>
     </summary>
     <div class="rbody">
@@ -6004,12 +6022,6 @@
           </tr><tr class="">
             <td><code>nav-toggle</code><div class="lbl">Open navigation</div></td>
             <td>button</td>
-            <td>clicked</td>
-            <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
-            <td><span class="pill ok">PASS</span></td>
-          </tr><tr class="">
-            <td><code>channel-switcher</code><div class="lbl">Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri</div></td>
-            <td>select</td>
             <td>clicked</td>
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
             <td><span class="pill ok">PASS</span></td>
@@ -6140,7 +6152,7 @@
       <span class="grow"></span>
       <span class="pill ok">rendered</span>
       <span class="pill ok">distinction note</span>
-      <span class="pill">35 controls</span>
+      <span class="pill">34 controls</span>
       <span class="pill ok">0 dead</span>
     </summary>
     <div class="rbody">
@@ -6247,12 +6259,6 @@
           </tr><tr class="">
             <td><code>nav-toggle</code><div class="lbl">Open navigation</div></td>
             <td>button</td>
-            <td>clicked</td>
-            <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
-            <td><span class="pill ok">PASS</span></td>
-          </tr><tr class="">
-            <td><code>channel-switcher</code><div class="lbl">Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri</div></td>
-            <td>select</td>
             <td>clicked</td>
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
             <td><span class="pill ok">PASS</span></td>
@@ -6377,7 +6383,7 @@
       <span class="grow"></span>
       <span class="pill ok">rendered</span>
       <span class="pill ok">distinction note</span>
-      <span class="pill">53 controls</span>
+      <span class="pill">52 controls</span>
       <span class="pill ok">0 dead</span>
     </summary>
     <div class="rbody">
@@ -6484,12 +6490,6 @@
           </tr><tr class="">
             <td><code>nav-toggle</code><div class="lbl">Open navigation</div></td>
             <td>button</td>
-            <td>clicked</td>
-            <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
-            <td><span class="pill ok">PASS</span></td>
-          </tr><tr class="">
-            <td><code>channel-switcher</code><div class="lbl">Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri</div></td>
-            <td>select</td>
             <td>clicked</td>
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
             <td><span class="pill ok">PASS</span></td>
@@ -6722,7 +6722,7 @@
       <span class="grow"></span>
       <span class="pill ok">rendered</span>
       <span class="pill ok">distinction note</span>
-      <span class="pill">79 controls</span>
+      <span class="pill">78 controls</span>
       <span class="pill ok">0 dead</span>
     </summary>
     <div class="rbody">
@@ -6829,12 +6829,6 @@
           </tr><tr class="">
             <td><code>nav-toggle</code><div class="lbl">Open navigation</div></td>
             <td>button</td>
-            <td>clicked</td>
-            <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
-            <td><span class="pill ok">PASS</span></td>
-          </tr><tr class="">
-            <td><code>channel-switcher</code><div class="lbl">Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri</div></td>
-            <td>select</td>
             <td>clicked</td>
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
             <td><span class="pill ok">PASS</span></td>
@@ -7223,7 +7217,7 @@
       <span class="grow"></span>
       <span class="pill ok">rendered</span>
       <span class="pill ok">distinction note</span>
-      <span class="pill">47 controls</span>
+      <span class="pill">46 controls</span>
       <span class="pill ok">0 dead</span>
     </summary>
     <div class="rbody">
@@ -7330,12 +7324,6 @@
           </tr><tr class="">
             <td><code>nav-toggle</code><div class="lbl">Open navigation</div></td>
             <td>button</td>
-            <td>clicked</td>
-            <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
-            <td><span class="pill ok">PASS</span></td>
-          </tr><tr class="">
-            <td><code>channel-switcher</code><div class="lbl">Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri</div></td>
-            <td>select</td>
             <td>clicked</td>
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
             <td><span class="pill ok">PASS</span></td>
@@ -7532,7 +7520,7 @@
       <span class="grow"></span>
       <span class="pill ok">rendered</span>
       <span class="pill ok">distinction note</span>
-      <span class="pill">34 controls</span>
+      <span class="pill">33 controls</span>
       <span class="pill ok">0 dead</span>
     </summary>
     <div class="rbody">
@@ -7639,12 +7627,6 @@
           </tr><tr class="">
             <td><code>nav-toggle</code><div class="lbl">Open navigation</div></td>
             <td>button</td>
-            <td>clicked</td>
-            <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
-            <td><span class="pill ok">PASS</span></td>
-          </tr><tr class="">
-            <td><code>channel-switcher</code><div class="lbl">Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri</div></td>
-            <td>select</td>
             <td>clicked</td>
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
             <td><span class="pill ok">PASS</span></td>
@@ -7763,7 +7745,7 @@
       <span class="grow"></span>
       <span class="pill ok">rendered</span>
       <span class="pill ok">distinction note</span>
-      <span class="pill">30 controls</span>
+      <span class="pill">29 controls</span>
       <span class="pill ok">0 dead</span>
     </summary>
     <div class="rbody">
@@ -7870,12 +7852,6 @@
           </tr><tr class="">
             <td><code>nav-toggle</code><div class="lbl">Open navigation</div></td>
             <td>button</td>
-            <td>clicked</td>
-            <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
-            <td><span class="pill ok">PASS</span></td>
-          </tr><tr class="">
-            <td><code>channel-switcher</code><div class="lbl">Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri</div></td>
-            <td>select</td>
             <td>clicked</td>
             <td><span class="fx fx-dom">dom</span><span class="fx fx-overlay">overlay</span></td>
             <td><span class="pill ok">PASS</span></td>
@@ -8020,7 +7996,7 @@ npm run smoke        # drives every control in headless Chrome
 npm run report       # regenerates this file from .100x/smoke-results.json</code></pre>
 
 <footer>
-  Run started 2026-12-17T08:07:00.406Z · finished 2026-12-17T08:14:28.634Z · browser <code>/Applications/Google Chrome.app/Contents/MacOS/Google Chrome</code> ·
+  Run started 2026-12-17T08:37:29.031Z · finished 2026-12-17T08:44:29.074Z · browser <code>/Applications/Google Chrome.app/Contents/MacOS/Google Chrome</code> ·
   app version <code>1.0.0</code> · store key <code>botvox.state.v1</code>.
   Generated by <code>scripts/report.mjs</code> from <code>.100x/smoke-results.json</code>. No figure on this page was typed by hand.
 </footer>

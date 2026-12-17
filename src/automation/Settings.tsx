@@ -4,6 +4,7 @@ import {
   Button, Card, Chip, Disambig, Field, Input, PageHead, Select, Switch, Tabs, Textarea, num, toast,
 } from '../ui/primitives'
 import { automation } from '../state/actions'
+import { insideWorkingHours } from '../state/permissions'
 import { useApp } from '../state/store'
 import { href } from '../shell/router'
 
@@ -23,6 +24,7 @@ export function BotSettingsScreen() {
   const s = useApp()
   const [tab, setTab] = useState<Tab>('handover')
   const bs = s.botSettings
+  const open = insideWorkingHours(s)
   const [persona, setPersona] = useState(bs.aiReply.persona)
 
   return (
@@ -178,6 +180,34 @@ export function BotSettingsScreen() {
       ) : null}
 
       {tab === 'behaviour' ? (
+        <>
+        <Card title="Right now" sub="What these settings mean at this exact moment" icon="clock">
+          <dl className="kv-grid" data-testid="bset-live">
+            <dt>Team hours</dt>
+            <dd>
+              {bs.workingHours.enabled
+                ? open
+                  ? `open — ${bs.workingHours.from} to ${bs.workingHours.to}, ${DAYS[new Date().getDay()]}`
+                  : `closed — the bot is covering (${bs.workingHours.from} to ${bs.workingHours.to})`
+                : 'not enforced — the bot behaves the same at every hour'}
+            </dd>
+            <dt>Handover</dt>
+            <dd>{bs.handover.enabled ? `on — threads go to ${bs.handover.targetApp}` : 'off — the bot keeps every thread until a teammate takes it manually'}</dd>
+            <dt>Bot-driven threads</dt>
+            <dd>{num(s.conversations.filter((c) => c.drivenBy === 'bot').length)} right now</dd>
+            <dt>Reply signals</dt>
+            <dd>
+              {[bs.typingIndicator ? 'typing indicator' : null, bs.markSeen ? 'read receipt' : null]
+                .filter(Boolean)
+                .join(' and ') || 'none — replies appear with no prior signal'}
+            </dd>
+          </dl>
+          <p className="muted" style={{ fontSize: 11.5, margin: 0 }}>
+            The Commerce inbox repeats the handover and hours lines on any thread a bot is driving, so an agent
+            sees the same facts where the work happens.
+          </p>
+        </Card>
+        <div style={{ height: 14 }} />
         <Card title="Behaviour" sub="Small signals the bot sends while it works" icon="botsettings">
           <Switch checked={bs.typingIndicator} label="Show the typing indicator" sub="Makes a bot reply feel considered rather than instant."
             testId="bset-typing" onChange={(v) => { automation.updateBotSettings({ typingIndicator: v }); toast('Saved.') }} />
@@ -190,6 +220,7 @@ export function BotSettingsScreen() {
             <dt>Subscribers</dt><dd>{num(s.people.filter((p) => p.automation.subscribed).length)}</dd>
           </dl>
         </Card>
+        </>
       ) : null}
     </>
   )

@@ -448,8 +448,10 @@ export function buildSeed(): AppState {
 
   return {
     version: 1,
-    prefs: { theme: 'dark', density: 'comfortable', locale: 'en', sidebarCollapsed: false, seenDistinctionTour: false },
-    activeChannelId: 'ch_fb',
+    prefs: {
+      theme: 'dark', density: 'comfortable', locale: 'en', sidebarCollapsed: false,
+      seenDistinctionTour: false, viewAsRole: 'owner', channelScope: 'all',
+    },
     channels: CHANNELS,
     people,
     agents: AGENTS,

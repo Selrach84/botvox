@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-17T08:07:00.406Z",
+  "startedAt": "2026-12-17T08:37:29.031Z",
   "browser": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
   "app": {
     "version": "1.0.0",
@@ -42,7 +42,7 @@
         "nodeCount": 683
       },
       "controlsTotal": 101,
-      "controlsTested": 99,
+      "controlsTested": 100,
       "controlsDead": 0
     },
     {
@@ -132,7 +132,7 @@
         "topbarWs": "Commerce",
         "title": "Marketing broadcast",
         "hasDisambig": true,
-        "nodeCount": 241
+        "nodeCount": 245
       },
       "controlsTotal": 33,
       "controlsTested": 33,
@@ -227,8 +227,8 @@
         "hasDisambig": true,
         "nodeCount": 399
       },
-      "controlsTotal": 37,
-      "controlsTested": 37,
+      "controlsTotal": 36,
+      "controlsTested": 36,
       "controlsDead": 0
     },
     {
@@ -243,7 +243,7 @@
         "topbarWs": "Automation",
         "title": "Flow builder",
         "hasDisambig": true,
-        "nodeCount": 173
+        "nodeCount": 176
       },
       "controlsTotal": 53,
       "controlsTested": 53,
@@ -263,8 +263,8 @@
         "hasDisambig": true,
         "nodeCount": 198
       },
-      "controlsTotal": 52,
-      "controlsTested": 52,
+      "controlsTotal": 51,
+      "controlsTested": 51,
       "controlsDead": 0
     },
     {
@@ -281,8 +281,8 @@
         "hasDisambig": true,
         "nodeCount": 107
       },
-      "controlsTotal": 39,
-      "controlsTested": 39,
+      "controlsTotal": 38,
+      "controlsTested": 38,
       "controlsDead": 0
     },
     {
@@ -299,8 +299,8 @@
         "hasDisambig": true,
         "nodeCount": 116
       },
-      "controlsTotal": 36,
-      "controlsTested": 36,
+      "controlsTotal": 35,
+      "controlsTested": 35,
       "controlsDead": 0
     },
     {
@@ -318,8 +318,8 @@
         "hasDisambig": true,
         "nodeCount": 216
       },
-      "controlsTotal": 35,
-      "controlsTested": 35,
+      "controlsTotal": 34,
+      "controlsTested": 34,
       "controlsDead": 0
     },
     {
@@ -337,8 +337,8 @@
         "hasDisambig": true,
         "nodeCount": 277
       },
-      "controlsTotal": 53,
-      "controlsTested": 53,
+      "controlsTotal": 52,
+      "controlsTested": 52,
       "controlsDead": 0
     },
     {
@@ -356,8 +356,8 @@
         "hasDisambig": true,
         "nodeCount": 898
       },
-      "controlsTotal": 79,
-      "controlsTested": 79,
+      "controlsTotal": 78,
+      "controlsTested": 78,
       "controlsDead": 0
     },
     {
@@ -374,8 +374,8 @@
         "hasDisambig": true,
         "nodeCount": 212
       },
-      "controlsTotal": 47,
-      "controlsTested": 47,
+      "controlsTotal": 46,
+      "controlsTested": 46,
       "controlsDead": 0
     },
     {
@@ -393,8 +393,8 @@
         "hasDisambig": true,
         "nodeCount": 248
       },
-      "controlsTotal": 34,
-      "controlsTested": 34,
+      "controlsTotal": 33,
+      "controlsTested": 33,
       "controlsDead": 0
     },
     {
@@ -412,8 +412,8 @@
         "hasDisambig": true,
         "nodeCount": 54
       },
-      "controlsTotal": 30,
-      "controlsTested": 30,
+      "controlsTotal": 29,
+      "controlsTested": 29,
       "controlsDead": 0
     }
   ],
@@ -628,10 +628,10 @@
     },
     {
       "route": "c.dashboard",
-      "testId": "channel-switcher",
+      "testId": "channel-scope",
       "tag": "select",
       "type": "select",
-      "label": "Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri",
+      "label": "All channelsManila Thrift Co.Manila Thrift IGThrift Supportmanilathrif",
       "action": "clicked",
       "effects": [
         "dom",
@@ -1187,10 +1187,10 @@
     },
     {
       "route": "c.conversations",
-      "testId": "channel-switcher",
+      "testId": "channel-scope",
       "tag": "select",
       "type": "select",
-      "label": "Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri",
+      "label": "All channelsManila Thrift Co.Manila Thrift IGThrift Supportmanilathrif",
       "action": "clicked",
       "effects": [
         "dom",
@@ -2100,7 +2100,20 @@
       "testId": "conv-composer",
       "tag": "textarea",
       "type": "textarea",
-      "label": "",
+      "label": "Hi po! Sending the measurement chart now — which size are you after? \ud83d",
+      "action": "clicked",
+      "effects": [
+        "dom",
+        "overlay"
+      ],
+      "status": "PASS"
+    },
+    {
+      "route": "c.conversations",
+      "testId": "conv-send",
+      "tag": "button",
+      "type": "button",
+      "label": "Send this reply",
       "action": "clicked",
       "effects": [
         "dom",
@@ -2474,10 +2487,10 @@
     },
     {
       "route": "c.orders",
-      "testId": "channel-switcher",
+      "testId": "channel-scope",
       "tag": "select",
       "type": "select",
-      "label": "Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri",
+      "label": "All channelsManila Thrift Co.Manila Thrift IGThrift Supportmanilathrif",
       "action": "clicked",
       "effects": [
         "dom",
@@ -2568,7 +2581,7 @@
       "testId": "orders-new",
       "tag": "button",
       "type": "button",
-      "label": "New order",
+      "label": "Create an order",
       "action": "clicked",
       "effects": [
         "dom",
@@ -3722,10 +3735,10 @@
     },
     {
       "route": "c.products",
-      "testId": "channel-switcher",
+      "testId": "channel-scope",
       "tag": "select",
       "type": "select",
-      "label": "Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri",
+      "label": "All channelsManila Thrift Co.Manila Thrift IGThrift Supportmanilathrif",
       "action": "clicked",
       "effects": [
         "dom",
@@ -5399,10 +5412,10 @@
     },
     {
       "route": "c.customers",
-      "testId": "channel-switcher",
+      "testId": "channel-scope",
       "tag": "select",
       "type": "select",
-      "label": "Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri",
+      "label": "All channelsManila Thrift Co.Manila Thrift IGThrift Supportmanilathrif",
       "action": "clicked",
       "effects": [
         "dom",
@@ -6387,10 +6400,10 @@
     },
     {
       "route": "c.posts",
-      "testId": "channel-switcher",
+      "testId": "channel-scope",
       "tag": "select",
       "type": "select",
-      "label": "Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri",
+      "label": "All channelsManila Thrift Co.Manila Thrift IGThrift Supportmanilathrif",
       "action": "clicked",
       "effects": [
         "dom",
@@ -7258,10 +7271,10 @@
     },
     {
       "route": "c.broadcast",
-      "testId": "channel-switcher",
+      "testId": "channel-scope",
       "tag": "select",
       "type": "select",
-      "label": "Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri",
+      "label": "All channelsManila Thrift Co.Manila Thrift IGThrift Supportmanilathrif",
       "action": "clicked",
       "effects": [
         "dom",
@@ -7326,7 +7339,7 @@
       "testId": "mb-new",
       "tag": "button",
       "type": "button",
-      "label": "New broadcast",
+      "label": "Compose a marketing broadcast",
       "action": "clicked",
       "effects": [
         "dom",
@@ -7687,10 +7700,10 @@
     },
     {
       "route": "c.statistics",
-      "testId": "channel-switcher",
+      "testId": "channel-scope",
       "tag": "select",
       "type": "select",
-      "label": "Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri",
+      "label": "All channelsManila Thrift Co.Manila Thrift IGThrift Supportmanilathrif",
       "action": "clicked",
       "effects": [
         "dom",
@@ -8064,10 +8077,10 @@
     },
     {
       "route": "c.channels",
-      "testId": "channel-switcher",
+      "testId": "channel-scope",
       "tag": "select",
       "type": "select",
-      "label": "Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri",
+      "label": "All channelsManila Thrift Co.Manila Thrift IGThrift Supportmanilathrif",
       "action": "clicked",
       "effects": [
         "dom",
@@ -8519,10 +8532,10 @@
     },
     {
       "route": "c.callcenter",
-      "testId": "channel-switcher",
+      "testId": "channel-scope",
       "tag": "select",
       "type": "select",
-      "label": "Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri",
+      "label": "All channelsManila Thrift Co.Manila Thrift IGThrift Supportmanilathrif",
       "action": "clicked",
       "effects": [
         "dom",
@@ -9104,10 +9117,10 @@
     },
     {
       "route": "c.settings",
-      "testId": "channel-switcher",
+      "testId": "channel-scope",
       "tag": "select",
       "type": "select",
-      "label": "Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri",
+      "label": "All channelsManila Thrift Co.Manila Thrift IGThrift Supportmanilathrif",
       "action": "clicked",
       "effects": [
         "dom",
@@ -9328,7 +9341,7 @@
       "testId": "cset-save",
       "tag": "button",
       "type": "button",
-      "label": "Save",
+      "label": "Save business details",
       "action": "clicked",
       "effects": [
         "dom",
@@ -9537,19 +9550,6 @@
       "tag": "button",
       "type": "button",
       "label": "Open navigation",
-      "action": "clicked",
-      "effects": [
-        "dom",
-        "overlay"
-      ],
-      "status": "PASS"
-    },
-    {
-      "route": "a.overview",
-      "testId": "channel-switcher",
-      "tag": "select",
-      "type": "select",
-      "label": "Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri",
       "action": "clicked",
       "effects": [
         "dom",
@@ -10027,19 +10027,6 @@
     },
     {
       "route": "a.flows",
-      "testId": "channel-switcher",
-      "tag": "select",
-      "type": "select",
-      "label": "Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri",
-      "action": "clicked",
-      "effects": [
-        "dom",
-        "overlay"
-      ],
-      "status": "PASS"
-    },
-    {
-      "route": "a.flows",
       "testId": "open-palette",
       "tag": "button",
       "type": "button",
@@ -10109,6 +10096,19 @@
       "tag": "select",
       "type": "select",
       "label": "LivePausedDraft",
+      "action": "clicked",
+      "effects": [
+        "dom",
+        "overlay"
+      ],
+      "status": "PASS"
+    },
+    {
+      "route": "a.flows",
+      "testId": "fb-rename",
+      "tag": "button",
+      "type": "button",
+      "label": "Rename",
       "action": "clicked",
       "effects": [
         "dom",
@@ -10707,19 +10707,6 @@
       "tag": "button",
       "type": "button",
       "label": "Open navigation",
-      "action": "clicked",
-      "effects": [
-        "dom",
-        "overlay"
-      ],
-      "status": "PASS"
-    },
-    {
-      "route": "a.triggers",
-      "testId": "channel-switcher",
-      "tag": "select",
-      "type": "select",
-      "label": "Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri",
       "action": "clicked",
       "effects": [
         "dom",
@@ -11392,19 +11379,6 @@
     },
     {
       "route": "a.sequences",
-      "testId": "channel-switcher",
-      "tag": "select",
-      "type": "select",
-      "label": "Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri",
-      "action": "clicked",
-      "effects": [
-        "dom",
-        "overlay"
-      ],
-      "status": "PASS"
-    },
-    {
-      "route": "a.sequences",
       "testId": "open-palette",
       "tag": "button",
       "type": "button",
@@ -11899,19 +11873,6 @@
     },
     {
       "route": "a.menu",
-      "testId": "channel-switcher",
-      "tag": "select",
-      "type": "select",
-      "label": "Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri",
-      "action": "clicked",
-      "effects": [
-        "dom",
-        "overlay"
-      ],
-      "status": "PASS"
-    },
-    {
-      "route": "a.menu",
       "testId": "open-palette",
       "tag": "button",
       "type": "button",
@@ -12367,19 +12328,6 @@
     },
     {
       "route": "a.broadcast",
-      "testId": "channel-switcher",
-      "tag": "select",
-      "type": "select",
-      "label": "Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri",
-      "action": "clicked",
-      "effects": [
-        "dom",
-        "overlay"
-      ],
-      "status": "PASS"
-    },
-    {
-      "route": "a.broadcast",
       "testId": "open-palette",
       "tag": "button",
       "type": "button",
@@ -12813,19 +12761,6 @@
       "tag": "button",
       "type": "button",
       "label": "Open navigation",
-      "action": "clicked",
-      "effects": [
-        "dom",
-        "overlay"
-      ],
-      "status": "PASS"
-    },
-    {
-      "route": "a.comments",
-      "testId": "channel-switcher",
-      "tag": "select",
-      "type": "select",
-      "label": "Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri",
       "action": "clicked",
       "effects": [
         "dom",
@@ -13502,19 +13437,6 @@
       "tag": "button",
       "type": "button",
       "label": "Open navigation",
-      "action": "clicked",
-      "effects": [
-        "dom",
-        "overlay"
-      ],
-      "status": "PASS"
-    },
-    {
-      "route": "a.subscribers",
-      "testId": "channel-switcher",
-      "tag": "select",
-      "type": "select",
-      "label": "Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri",
       "action": "clicked",
       "effects": [
         "dom",
@@ -14538,19 +14460,6 @@
     },
     {
       "route": "a.growth",
-      "testId": "channel-switcher",
-      "tag": "select",
-      "type": "select",
-      "label": "Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri",
-      "action": "clicked",
-      "effects": [
-        "dom",
-        "overlay"
-      ],
-      "status": "PASS"
-    },
-    {
-      "route": "a.growth",
       "testId": "open-palette",
       "tag": "button",
       "type": "button",
@@ -15149,19 +15058,6 @@
     },
     {
       "route": "a.analytics",
-      "testId": "channel-switcher",
-      "tag": "select",
-      "type": "select",
-      "label": "Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri",
-      "action": "clicked",
-      "effects": [
-        "dom",
-        "overlay"
-      ],
-      "status": "PASS"
-    },
-    {
-      "route": "a.analytics",
       "testId": "open-palette",
       "tag": "button",
       "type": "button",
@@ -15591,19 +15487,6 @@
     },
     {
       "route": "a.settings",
-      "testId": "channel-switcher",
-      "tag": "select",
-      "type": "select",
-      "label": "Manila Thrift Co.Manila Thrift IGThrift SupportmanilathriftManila Thri",
-      "action": "clicked",
-      "effects": [
-        "dom",
-        "overlay"
-      ],
-      "status": "PASS"
-    },
-    {
-      "route": "a.settings",
       "testId": "open-palette",
       "tag": "button",
       "type": "button",
@@ -15861,7 +15744,7 @@
       "name": "zero-external-network",
       "status": "PASS",
       "detail": "all 22 routes visited with no off-origin request",
-      "evidence": "origin http://127.0.0.1:52257/"
+      "evidence": "origin http://127.0.0.1:54622/"
     },
     {
       "name": "pwa-manifest-valid",
@@ -15922,18 +15805,48 @@
       "status": "PASS",
       "detail": "searching \"MINE\" surfaces the comment-rule engine, not only DM triggers",
       "evidence": "Automation · triggers (direct messages) | Automation · comment rules (post comments) | Commerce · conversations | Commer"
+    },
+    {
+      "name": "permissions-govern",
+      "status": "PASS",
+      "detail": "the grid governs the app: viewer is blocked from orders and broadcast but may reply, and revoking inbox in the grid disables Send immediately",
+      "evidence": "ribbon \"acting as viewer\" · blocked reason \"The viewer role cannot answer conversations. Change it in Commerce set\""
+    },
+    {
+      "name": "channel-scope-narrows",
+      "status": "PASS",
+      "detail": "scoping to one channel narrows the inbox to exactly its threads and the dashboard says it is scoped",
+      "evidence": "44 -> 8 threads for Manila Thrift Co."
+    },
+    {
+      "name": "call-outcome-recorded",
+      "status": "PASS",
+      "detail": "the call stored the stated outcome and a real 7-minute duration, and the length field hides for a missed call",
+      "evidence": "durationSec=420"
+    },
+    {
+      "name": "flow-rename-works",
+      "status": "PASS",
+      "detail": "the flow was renamed and the new name shows wherever it is referenced",
+      "evidence": "triggers page shows it: true"
+    },
+    {
+      "name": "kanban-touch-usable",
+      "status": "PASS",
+      "detail": "the stage stepper moves a card one stage with a tap, no drag needed",
+      "evidence": "#MT4166: confirmed -> packed"
     }
   ],
   "console": [],
   "summary": {
-    "finishedAt": "2026-12-17T08:14:28.634Z",
+    "finishedAt": "2026-12-17T08:44:29.074Z",
     "routes": 22,
     "routesRendered": 22,
-    "controlsFound": 1181,
-    "controlsPassed": 1181,
+    "controlsFound": 1172,
+    "controlsPassed": 1172,
     "controlsFailed": 0,
-    "behaviours": 25,
-    "behavioursPassed": 25,
+    "behaviours": 30,
+    "behavioursPassed": 30,
     "behavioursFailed": 0,
     "consoleErrors": 0,
     "verdict": "GREEN"

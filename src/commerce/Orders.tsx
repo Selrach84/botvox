@@ -5,6 +5,7 @@ import {
   Textarea, Th, dateStr, num, peso, timeAgo, toast, useConfirm, useSort,
 } from '../ui/primitives'
 import { ORDER_FLOW, canMoveOrder, commerce } from '../state/actions'
+import { blockedReason, can, inScope } from '../state/permissions'
 import { useApp } from '../state/store'
 import { href, navigate, useLocation } from '../shell/router'
 import { customerStats, orderSubtotal, orderTotal } from './money'
@@ -14,6 +15,18 @@ const STAGES: OrderStatus[] = [...ORDER_FLOW, 'cancelled']
 
 const TONE: Record<OrderStatus, 'ok' | 'warn' | 'bad' | 'info' | 'accent'> = {
   new: 'info', confirmed: 'accent', packed: 'warn', shipped: 'info', completed: 'ok', cancelled: 'bad',
+}
+
+/** One step along the pipeline, or null when the rule forbids it. */
+const nextStage = (from: OrderStatus): OrderStatus | null => {
+  const i = ORDER_FLOW.indexOf(from)
+  const to = i >= 0 ? ORDER_FLOW[i + 1] : undefined
+  return to && canMoveOrder(from, to) ? to : null
+}
+const prevStage = (from: OrderStatus): OrderStatus | null => {
+  const i = ORDER_FLOW.indexOf(from)
+  const to = i > 0 ? ORDER_FLOW[i - 1] : undefined
+  return to && canMoveOrder(from, to) ? to : null
 }
 
 export function Orders() {
@@ -34,6 +47,7 @@ export function Orders() {
   const rows = useMemo(() => {
     const term = q.trim().toLowerCase()
     const filtered = s.orders.filter((o) => {
+      if (!inScope(o.channelId, s.prefs.channelScope)) return false
       if (status !== 'all' && o.status !== status) return false
       if (!term) return true
       const p = s.people.find((x) => x.id === o.personId)
@@ -62,7 +76,10 @@ export function Orders() {
     shown: rows.reduce((a, o) => a + orderTotal(o, s.products), 0),
   }), [s, rows])
 
+  const mayEdit = can(s, 'orders')
+
   const move = (o: Order, to: OrderStatus) => {
+    if (!mayEdit) { toast(blockedReason(s, 'orders'), 'bad'); return }
     if (!canMoveOrder(o.status, to)) {
       toast(`${o.code} cannot move ${o.status} → ${to}. Forward, one step back, or cancel.`, 'bad')
       return
@@ -82,7 +99,12 @@ export function Orders() {
               testId="orders-view" value={view} onChange={setView}
               options={[{ value: 'table', label: 'Table', icon: 'list' }, { value: 'kanban', label: 'Pipeline', icon: 'grid' }]}
             />
-            <Button variant="primary" icon="plus" testId="orders-new" onClick={() => navigate('/commerce/orders', { new: '1' })}>
+            <Button
+              variant="primary" icon="plus" testId="orders-new"
+              disabled={!mayEdit}
+              title={mayEdit ? 'Create an order' : blockedReason(s, 'orders')}
+              onClick={() => navigate('/commerce/orders', { new: '1' })}
+            >
               New order
             </Button>
           </>
@@ -212,6 +234,7 @@ export function Orders() {
                   {items.map((o) => {
                     const p = s.people.find((x) => x.id === o.personId)
                     return (
+                      <div key={`wrap-${o.id}`} className="kanban__cardwrap">
                       <button
                         key={o.id}
                         type="button"
@@ -231,9 +254,31 @@ export function Orders() {
                         <span style={{ display: 'block', fontSize: 12.5 }}>{p?.name ?? '—'}</span>
                         <span className="muted" style={{ fontSize: 11 }}>{o.items.reduce((a, i) => a + i.qty, 0)} items · {timeAgo(o.createdAt)}</span>
                       </button>
+                      {/* Dragging is a mouse gesture. These do the same job with a tap, so the
+                          pipeline is usable on a phone rather than decorative. */}
+                      <span className="kanban__step">
+                        <Button
+                          size="sm" variant="ghost" icon="chevronLeft" title={`Move ${o.code} back one stage`}
+                          testId={`kanban-back-${o.id}`}
+                          disabled={!mayEdit || prevStage(o.status) === null}
+                          onClick={() => { const t = prevStage(o.status); if (t) move(o, t) }}
+                        />
+                        <span className="muted" style={{ fontSize: 10.5, flex: 1, textAlign: 'center' }}>move stage</span>
+                        <Button
+                          size="sm" variant="ghost" icon="chevronRight" title={`Move ${o.code} forward one stage`}
+                          testId={`kanban-fwd-${o.id}`}
+                          disabled={!mayEdit || nextStage(o.status) === null}
+                          onClick={() => { const t = nextStage(o.status); if (t) move(o, t) }}
+                        />
+                      </span>
+                      </div>
                     )
                   })}
-                  {items.length === 0 ? <span className="muted" style={{ fontSize: 11.5, padding: 8 }}>Drop an order here</span> : null}
+                  {items.length === 0 ? (
+                    <span className="muted" style={{ fontSize: 11.5, padding: 8 }}>
+                      Drop an order here, or step one across with the arrows on its card
+                    </span>
+                  ) : null}
                 </div>
               </div>
             )
