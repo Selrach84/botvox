@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-17T07:49:21.327Z",
+  "startedAt": "2026-12-17T08:07:00.406Z",
   "browser": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
   "app": {
     "version": "1.0.0",
@@ -1411,7 +1411,7 @@
       "testId": "thread-cv_2",
       "tag": "button",
       "type": "button",
-      "label": "JRJuan Reyes4m agoSana meron pa ng smallIAsking price",
+      "label": "JRJuan Reyes1m agoSana meron pa ng smallIAsking price",
       "action": "clicked",
       "effects": [
         "dom",
@@ -1424,7 +1424,7 @@
       "testId": "thread-cv_4",
       "tag": "button",
       "type": "button",
-      "label": "KVKristine Villanueva4m agoDo you have size M left?IbotPaid2",
+      "label": "KVKristine Villanueva1m agoDo you have size M left?IbotPaid2",
       "action": "clicked",
       "effects": [
         "dom",
@@ -1437,7 +1437,7 @@
       "testId": "thread-cv_6",
       "tag": "button",
       "type": "button",
-      "label": "JPJasmine Panganiban4m agoYes po, available pa! Want me to reserve it?",
+      "label": "JPJasmine Panganiban1m agoYes po, available pa! Want me to reserve it?",
       "action": "clicked",
       "effects": [
         "dom",
@@ -1450,7 +1450,7 @@
       "testId": "thread-cv_9",
       "tag": "button",
       "type": "button",
-      "label": "PRPaolo Ramos4m agoYou are on the list! We will ping you when restock ",
+      "label": "PRPaolo Ramos1m agoYou are on the list! We will ping you when restock ",
       "action": "clicked",
       "effects": [
         "dom",
@@ -1463,7 +1463,7 @@
       "testId": "thread-cv_13",
       "tag": "button",
       "type": "button",
-      "label": "JFJomar Flores4m agoCan I return this? Mali sizeIReturn",
+      "label": "JFJomar Flores1m agoCan I return this? Mali sizeIReturn",
       "action": "clicked",
       "effects": [
         "dom",
@@ -1476,7 +1476,7 @@
       "testId": "thread-cv_14",
       "tag": "button",
       "type": "button",
-      "label": "COChinie Ocampo4m agoShipping fee to Davao?W",
+      "label": "COChinie Ocampo1m agoShipping fee to Davao?W",
       "action": "clicked",
       "effects": [
         "dom",
@@ -1489,7 +1489,7 @@
       "testId": "thread-cv_25",
       "tag": "button",
       "type": "button",
-      "label": "AOArnel Ocampo4m agoPwede ba COD sa Cebu?W",
+      "label": "AOArnel Ocampo1m agoPwede ba COD sa Cebu?W",
       "action": "clicked",
       "effects": [
         "dom",
@@ -1502,7 +1502,7 @@
       "testId": "thread-cv_30",
       "tag": "button",
       "type": "button",
-      "label": "RBRose Bautista4m agoYou are on the list! We will ping you when restoc",
+      "label": "RBRose Bautista1m agoYou are on the list! We will ping you when restoc",
       "action": "clicked",
       "effects": [
         "dom",
@@ -1515,7 +1515,7 @@
       "testId": "thread-cv_33",
       "tag": "button",
       "type": "button",
-      "label": "NGNoel Garcia4m agoShipping to Davao is PHP 180.I",
+      "label": "NGNoel Garcia1m agoShipping to Davao is PHP 180.I",
       "action": "clicked",
       "effects": [
         "dom",
@@ -1528,7 +1528,7 @@
       "testId": "thread-cv_42",
       "tag": "button",
       "type": "button",
-      "label": "LSLiza Santos4m agoNoted po, I made an order draft for you.W3",
+      "label": "LSLiza Santos1m agoNoted po, I made an order draft for you.W3",
       "action": "clicked",
       "effects": [
         "dom",
@@ -1541,7 +1541,7 @@
       "testId": "thread-cv_43",
       "tag": "button",
       "type": "button",
-      "label": "FDFrancis Domingo24m agoHere are the sizes still in stock for that ite",
+      "label": "FDFrancis Domingo21m agoHere are the sizes still in stock for that ite",
       "action": "clicked",
       "effects": [
         "dom",
@@ -1593,7 +1593,7 @@
       "testId": "thread-cv_1",
       "tag": "button",
       "type": "button",
-      "label": "MCMaria Cruz3h agoYou are on the list! We will ping you when restock l",
+      "label": "MCMaria Cruz2h agoYou are on the list! We will ping you when restock l",
       "action": "clicked",
       "effects": [
         "dom",
@@ -1736,7 +1736,7 @@
       "testId": "thread-cv_20",
       "tag": "button",
       "type": "button",
-      "label": "PRPrecious Reyes5h agoSending measurements now po.IAsking price",
+      "label": "PRPrecious Reyes4h agoSending measurements now po.IAsking price",
       "action": "clicked",
       "effects": [
         "dom",
@@ -1788,7 +1788,7 @@
       "testId": "thread-cv_39",
       "tag": "button",
       "type": "button",
-      "label": "RSRuel Salazar6h agoHi! Thanks for messaging Manila Thrift. What are y",
+      "label": "RSRuel Salazar5h agoHi! Thanks for messaging Manila Thrift. What are y",
       "action": "clicked",
       "effects": [
         "dom",
@@ -15861,7 +15861,7 @@
       "name": "zero-external-network",
       "status": "PASS",
       "detail": "all 22 routes visited with no off-origin request",
-      "evidence": "origin http://127.0.0.1:50252/"
+      "evidence": "origin http://127.0.0.1:52257/"
     },
     {
       "name": "pwa-manifest-valid",
@@ -15924,14 +15924,9 @@
       "evidence": "Automation · triggers (direct messages) | Automation · comment rules (post comments) | Commerce · conversations | Commer"
     }
   ],
-  "console": [
-    {
-      "type": "error",
-      "text": "Not allowed to load local resource: blob:smoke"
-    }
-  ],
+  "console": [],
   "summary": {
-    "finishedAt": "2026-12-17T08:01:06.960Z",
+    "finishedAt": "2026-12-17T08:14:28.634Z",
     "routes": 22,
     "routesRendered": 22,
     "controlsFound": 1181,
@@ -15940,7 +15935,7 @@
     "behaviours": 25,
     "behavioursPassed": 25,
     "behavioursFailed": 0,
-    "consoleErrors": 1,
+    "consoleErrors": 0,
     "verdict": "GREEN"
   },
   "pwa": {

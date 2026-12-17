@@ -21,6 +21,19 @@ if (!existsSync(DIST)) {
 
 mkdirSync(DOCS, { recursive: true })
 cpSync(DIST, join(DOCS, 'app'), { recursive: true })
+
+// Publish the working record next to the deliverables: the brief it had to satisfy, the
+// review rounds, and every decision taken without the owner.
+mkdirSync(join(DOCS, 'run'), { recursive: true })
+for (const [from, to] of [
+  ['project.md', 'brief-and-rules.md'],
+  ['JUDGE.md', 'review-rounds.md'],
+  ['decisions.tsv', 'decisions.tsv'],
+  ['STATE.md', 'state.md'],
+]) {
+  const src = join(ROOT, '.100x', from)
+  if (existsSync(src)) cpSync(src, join(DOCS, 'run', to))
+}
 // Pages would otherwise run the output through Jekyll and drop _-prefixed files.
 writeFileSync(join(DOCS, '.nojekyll'), '')
 
@@ -89,6 +102,14 @@ const html = `<!doctype html>
   <a class="btn" href="./smoke-report.html">Read the test report</a>
   <a class="btn" href="https://github.com/Selrach84/botvox">Source on GitHub</a>
 </div>
+
+<p style="font-size:13px;color:var(--fg2)">
+  Working record, published as it was written:
+  <a href="./run/brief-and-rules.md">the brief and the rules it had to hold to</a> ·
+  <a href="./run/review-rounds.md">three independent review rounds and what each finding cost</a> ·
+  <a href="./run/decisions.tsv">every decision taken without the owner, with its evidence</a> ·
+  <a href="./smoke-results.json">the raw results JSON behind the report</a>
+</p>
 
 <div class="note">
   The webapp is also the <strong>app</strong>: open it in Chrome or Edge and install it. It carries a
