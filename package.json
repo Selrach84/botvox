@@ -1,0 +1,31 @@
+{
+  "name": "botvox",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "BOTVOX — omnichannel commerce inbox (Pancake lineage) + bot automation studio (BotCake lineage) in one app, with the two halves kept strictly distinct.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "npm run typecheck && node scripts/make-icons.mjs && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview --host 127.0.0.1",
+    "serve": "node scripts/server.mjs dist 5190",
+    "icons": "node scripts/make-icons.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "report": "node scripts/report.mjs",
+    "pages": "node scripts/pages.mjs",
+    "verify": "npm run build && npm run smoke && npm run report && npm run pages"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "puppeteer-core": "^24.43.1",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

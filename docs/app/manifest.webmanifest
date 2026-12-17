@@ -1,0 +1,25 @@
+{
+  "name": "BOTVOX — Commerce inbox + Bot automation studio",
+  "short_name": "BOTVOX",
+  "description": "One app with two strictly separate halves: a Pancake-style omnichannel commerce inbox and a BotCake-style chatbot automation studio.",
+  "id": "/botvox/",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Commerce inbox", "short_name": "Inbox", "url": "./index.html#/commerce/conversations", "description": "Answer customer threads" },
+    { "name": "Orders", "short_name": "Orders", "url": "./index.html#/commerce/orders", "description": "Work the POS pipeline" },
+    { "name": "Flow builder", "short_name": "Flows", "url": "./index.html#/automation/flows", "description": "Edit bot flows" },
+    { "name": "Bot broadcast", "short_name": "Push", "url": "./index.html#/automation/broadcast", "description": "Push a flow to subscribers" }
+  ]
+}
